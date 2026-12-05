@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Sun Nov 22 00:38:18 2026
-
-@author: 12242
-"""
-
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
