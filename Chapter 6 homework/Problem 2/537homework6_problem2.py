@@ -1,12 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Thu Oct 22 08:14:01 2026
-
-@author: 12242
-"""
-### Chapter 6 problems
-### insert Listing B.57: Fourteen-mterial Cohen-Bergstresser band, density-of-states, and periodic Voronoi pseudocharge atlas
-
 from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
