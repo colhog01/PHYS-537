@@ -76,7 +76,7 @@ G_ALL=reciprocal_vectors() # variable to hold all the reciprocal vectors
 # calculates the potential energy matrix local pseudopotential for a material
 def potential_matrix(g_left:np.ndarray,g_right:np.ndarray,mat:Material)->np.ndarray:
     """Local pseudopotential matrix in rydbergs."""
-    dq=g_left[:,None,:]- g_right[None,:, :]
+    dq=g_left[:,None,:]- g_right[None,:, :] # difference between two reciprocal vectors
     shell=np.rint(np.sum(dq*dq,axis=2)).astype(int) # calculates the vector shell
     phase=(np.pi/4.0) *np.sum(dq, axis=2) # phase used in the geometric factors of the pseudopotential calculation
     
