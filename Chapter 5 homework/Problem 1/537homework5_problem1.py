@@ -106,7 +106,9 @@ def analytic_bands(xi): # analytical calculation of band energies
 def full_hamiltonian(k): # the actual hamiltonian matrix, using onsite energies and hopping sum T(k)
     """Explicit 8x8 Bloch Hamiltonian used for numerical verification."""
     h0=np.diag([EPS_S,EPS_P,EPS_P,EPS_P]).astype(complex)
-    return np.block([[h0, T(k)], [T(k).conj().T,h0]])
+    h = np.block([[h0, T(k)], [T(k).conj().T,h0]]) # the full hamiltonian
+    assert np.max(np.abs(h-h.conj().T))<1e-11, "Failed Hermiticity check" # hermiticity check
+    return h
 
 
 def verify(xi,longitudinal, transverse): # checks that the analytic and numeric bands are in agreement
