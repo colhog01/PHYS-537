@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Mon Oct 19 17:13:50 2026
-
-@author: 12242
-"""
-
 from pathlib import Path
 
 import matplotlib
