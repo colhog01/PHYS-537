@@ -136,7 +136,7 @@ def hamiltonian8(q): # constructs hamiltonian for numpy calculations; uses the s
     """Spinless GaAs Hamiltonian in site-resolved (s, px, py, pz) order."""
     t=hopping_block(q)
     h = np.block([[H_GA, t],[t.conj().T,H_AS]])
-    assert h == h.conj().T, "numpy Hamiltonian not Hermitian"
+    assert np.max(np.abs(h-h.conj().T))<1e-11, "numpy 8x8 failed Hermiticity check"
     return h
 
 def embedded_site_l(site,angular):
@@ -154,6 +154,7 @@ def hamiltonian16(q):
     for pauli,angular in zip(SIGMA,(LX,LY,LZ)):
         l8=(LAMBDA_GA*embedded_site_l("Ga", angular) + LAMBDA_AS *embedded_site_l("As",angular))
         h16+=np.kron(pauli,l8)
+    assert np.max(np.abs(h16-h16.conj().T))<1e-11, "16x16 failed Hermiticity check"
     return h16
 
 
