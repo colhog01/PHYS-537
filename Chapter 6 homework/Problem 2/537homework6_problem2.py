@@ -108,6 +108,10 @@ def hamiltonian(k:np.ndarray, mat: Material, cutoff:int=21,vectors:bool =False):
     tp=kin_factor*q2[p_mask] # kinetic energy term
     h=np.diag(tp.astype(complex)) +potential_matrix(gp,gp,mat) 
     h=0.5 *(h+h.conj().T) # hamiltonian matrix, adding conj transpose provides hermitivity
+
+    diff = np.max(np.abs(h-h.conj().T))
+    assert diff < 1e-11, "Hamiltonian is not Hermitian"
+    
     if vectors:
         e,c= np.linalg.eigh(h)
         return e*RY_TO_EV,c, gp
