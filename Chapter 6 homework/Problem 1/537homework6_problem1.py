@@ -118,6 +118,9 @@ def hamiltonian_matrix(k:np.ndarray, mat: Material, offset=0.00, sign=1.00, vect
     tp=kin_factor*q2[p_mask] + offset/RY_TO_EV
     h=np.diag(tp.astype(complex)) +potential_matrix(gp,gp,mat,asym_sign=sign)
     h=0.5 *(h+h.conj().T)
+     # Hermiticity check
+    diff = np.max(np.abs(h-h.conj().T))
+    assert diff < 1e-11, "Hamiltonian is not Hermitian"
     return h    
     
 ######## Part b ########
