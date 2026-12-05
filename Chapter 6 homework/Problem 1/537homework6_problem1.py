@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Wed Dec  2 15:00:22 2026
-
-@author: 12242
-"""
-
 from __future__ import annotations
 import csv
 from dataclasses import dataclass
