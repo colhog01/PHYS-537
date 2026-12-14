@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Sat Dec 12 18:49:53 2026
-
-@author: 12242
-"""
-
 from matplotlib import pyplot as plt
 import numpy as np
 
