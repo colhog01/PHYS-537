@@ -1,11 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Fri Nov  6 16:52:03 2026
-
-@author: 12242
-"""
-
-""" Final, Problem 1 """
 from pathlib import Path
 from matplotlib import pyplot as plt
 import numpy as np
